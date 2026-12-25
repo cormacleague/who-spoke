@@ -82,7 +82,19 @@ h1 svg{width:1em;height:1em}#garden b{font:600 12px system-ui;color:#256656;back
 #story{padding-top:0;max-height:85dvh}
 .closing h2{letter-spacing:0;padding:0;font-size:25px}
 .closing{padding:12px 30px}
-@media(max-width:740px){nav{width:100%;max-width:420px;grid-template-columns:1.28fr 1fr}nav button,nav #rain{padding:10px 2px;font-size:clamp(11px,3.15vw,13px)}} </style>
+@media(max-width:740px){nav{width:100%;max-width:420px;grid-template-columns:1.28fr 1fr}nav button,nav #rain{padding:10px 2px;font-size:clamp(11px,3.15vw,13px)}} @media(max-width:900px){
+ .columns{grid-template-columns:1fr}main{max-width:680px}nav{justify-content:center}
+ #opening{font-size:22px}input,select,#find{font-size:16px}
+ #marks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+ #marks button:nth-child(6){grid-column:span 2;font-size:14px}
+ #filters button,#marks button,#resetFind,nav button,nav #rain,#tabs button,.toggleline button,button,#inner summary,summary{min-height:44px}
+ #filters button{min-width:44px;padding:7px 10px}
+ #inner summary,summary{line-height:44px}
+ #heat{height:36px}#page{scroll-margin-top:14px}
+ .fields label,.fields input{max-width:100%}
+}
+@media(max-width:390px){#choices button{flex-wrap:wrap;gap:2px 8px}#choices small{font-size:12px}}
+</style>
 <canvas id="sky" aria-hidden="true"></canvas><canvas id="bird" width="680" height="660" hidden aria-hidden="true"></canvas><audio id="drizzle" loop preload="none" src="rain.mp3"></audio><audio id="erhu" loop preload="none" src="crane.mp3"></audio><main><header><h1><span lang="zh-Hant">誰說</span><svg viewBox="-25 -25 50 50" role="img" aria-label="花 Flower and 玉 Jade"><title>花 · Flower and 玉 · Jade</title><defs><linearGradient id="jade" x2="1" y2="1"><stop stop-color="#347b68"/><stop offset=".46" stop-color="#9cd7b6"/><stop offset="1" stop-color="#267467"/></linearGradient></defs><circle r="20" fill="none" stroke="url(#jade)" stroke-width="7"/><path d="M-17 -9 Q-12 -19 -3 -20" fill="none" stroke="#dffbed" stroke-width="2" stroke-linecap="round"/><g><ellipse cy="-7" rx="6.3" ry="8" transform="rotate(0)" fill="#f5aeb8"/><ellipse cy="-7" rx="6.3" ry="8" transform="rotate(72)" fill="#f5aeb8"/><ellipse cy="-7" rx="6.3" ry="8" transform="rotate(144)" fill="#f5aeb8"/><ellipse cy="-7" rx="6.3" ry="8" transform="rotate(216)" fill="#f5aeb8"/><ellipse cy="-7" rx="6.3" ry="8" transform="rotate(288)" fill="#f5aeb8"/><circle r="4" fill="#b45762"/></g></svg>Who Spoke?</h1><nav><button id="garden">字字開花 · Character Garden</button><button id="about">此頁 · About</button><button id="rain" aria-pressed="false" title="Toggle rainfall and rain sounds">春雨 · Spring Rain</button><button id="crane" aria-pressed="false" title="Toggle the flying crane and erhu">白鶴 · White Crane</button></nav><small id="soundError" role="status"></small></header><div class="columns"><article><h2>Opening lines</h2><div id="tabs"><button id="begin" aria-pressed="true" class="active">Starters</button><button id="build" aria-pressed="false">Build a line</button></div>
 <div id="choices"></div>
 <textarea rows="3" lang="zh-Hant" id="opening" placeholder="Write here or use Build a line" aria-label="Opening lines" maxlength="256">今夜的月</textarea>
@@ -603,7 +615,7 @@ function reading(){
  for(let k of ['phrases','single']){$(k).classList.toggle('active',k===mode);$(k).setAttribute('aria-pressed',k===mode)}
 }
 for(let k of ['phrases','single'])$(k).onclick=()=>{mode=k;reading()}
-$('showRead').onclick=()=>{let el=$('readingBox');el.hidden=!el.hidden;$('showRead').setAttribute('aria-expanded',!el.hidden);$('showRead').classList.toggle('active',!el.hidden);if(!el.hidden){reading();if(innerWidth<740)el.scrollIntoView({block:'nearest'})}}
+$('showRead').onclick=()=>{let el=$('readingBox');el.hidden=!el.hidden;$('showRead').setAttribute('aria-expanded',!el.hidden);$('showRead').classList.toggle('active',!el.hidden);if(!el.hidden){reading();if(innerWidth<901)el.scrollIntoView({block:'nearest'})}}
 let serial=0,timer,online=false,worker
 function updateOdds(){
  clearTimeout(timer)
@@ -645,7 +657,7 @@ let active,last,first=true
 function lock(b){for(let k of ['go','more','save','copy','showRead','translateBtn'])$(k).disabled=b}
 lock(true)
 function boot(code,metadata,packed){code=code.replace('for (let i=0; i<d.count; i++)','if(d.id){\n const log=start.logProbs()\n log[1]=-Infinity\n const top=Math.max(...log)\n const weights=Array.from(log,x=>Math.exp((x-top)/d.temperature))\n const total=weights.reduce((x,y)=>x+y,0)\n const odds=tokens.map((c,i)=>[c,weights[i]/total]).sort((a,b)=>b[1]-a[1]).slice(0,7)\n self.postMessage({id:d.id,odds})\n return\n}\n'+'for (let i=0; i<d.count; i++)');worker=new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascript'})))
-worker.onmessage=({data:d})=>{if(d.odds){showOdds(d);return}if(d.ready){online=true;updateOdds();generate();return}if(d.error){$('status').textContent=d.error;lock(false);return}if(d.text){active.text=d.text;render('poem',d.text)}if(d.done){last=active;lock(false);refresh();if(!$("readingBox").hidden)reading();$('info').textContent='Seed '+last.seed+' · '+last.temperature+' temperature';$('status').textContent='';if(!first&&innerWidth<741)$('page').scrollIntoView();first=false}}
+worker.onmessage=({data:d})=>{if(d.odds){showOdds(d);return}if(d.ready){online=true;updateOdds();generate();return}if(d.error){$('status').textContent=d.error;lock(false);return}if(d.text){active.text=d.text;render('poem',d.text)}if(d.done){last=active;lock(false);refresh();if(!$("readingBox").hidden)reading();$('info').textContent='Seed '+last.seed+' · '+last.temperature+' temperature';$('status').textContent='';if(!first&&innerWidth<901)$('page').scrollIntoView();first=false}}
 worker.onerror=()=>{$('status').textContent='This browser blocked the local model. Try opening in a full browser.'}
 worker.postMessage({meta:metadata,bytes:Uint8Array.from(atob(packed),c=>c.charCodeAt(0)).buffer})}
 function generate(){$('tip').hidden=true;for(let id of ['seed','temp','len'])if(!$(id).checkValidity()){$('temp').closest('details').open=true;$(id).reportValidity();return}
