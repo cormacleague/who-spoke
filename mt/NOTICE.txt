@@ -1,0 +1,18 @@
+Local translation for the Daughter poetry sampler
+
+Chinese (Traditional) to English
+Mozilla Firefox Translations, zh-Hant to en, version 2.0
+https://github.com/mozilla/translations
+https://mozilla.github.io/translations/model-registry/
+Model files: https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/zh_hant-en/zh_hant_openlid_zh_tw_lr0002_WJi5Ozi7SZWC6hgfD5GhTA/exported/
+Distributed as gzip-compressed chunks of the original model, two vocabularies and a lexical shortlist. Uncompressed hashes in assets.js.
+
+Bergamot Translator 0.4.5
+https://github.com/browsermt/bergamot-translator/releases/tag/v0.4.5
+Source: https://github.com/browsermt/bergamot-translator/tree/v0.4.5
+The JS runtime and WebAssembly module are the original release files, the latter gzip-compressed for transport.
+
+These components are provided under the Mozilla Public License 2.0.
+https://mozilla.org/MPL/2.0/
+The complete license is available alongside this notice in MPL.txt.
+These terms concern only the translation components.
