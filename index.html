@@ -1,0 +1,795 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>誰說 · Who Spoke?</title>
+<meta name="referrer" content="no-referrer">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#233f35;background:#f1f5e3;font:15px/1.55 system-ui}main{max-width:1100px;margin:auto;padding:0 4vw 30px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}header{padding:20px 0}header b{font:24px Georgia,serif}button,textarea,input{font:inherit;color:inherit;border-radius:12px;border:1px solid #c3cdb3;background:#fffff8;padding:9px 14px}button,summary{cursor:pointer}button:hover,.active{background:#e4efbd}button:disabled{opacity:.55}.primary{background:#294f3c;color:white;border-color:#294f3c;padding-inline:26px}.primary:hover{background:#3e6752}#sky{display:block;width:100%;height:220px;border-radius:22px}figure{position:relative;margin:0 0 20px}figcaption{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-shadow:0 0 18px #fffae6,0 0 12px #fffae6,0 0 8px #fffae6;pointer-events:none}h1,h2,h3{font-weight:400;margin:0;font-family:Georgia,"Songti TC","Noto Serif CJK TC",serif}h1{letter-spacing:.14em;font-size:clamp(29px,4vw,47px)}figcaption span{padding:2px 10px;border-radius:12px;background:#f8f8d299;font:italic 19px Georgia,serif}#rain{position:absolute;bottom:12px;right:12px;background:#fffff1e6;font-size:12px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}article,dialog{min-width:0;background:#fffef7;border-radius:21px;border:1px solid #d8e0c9;padding:clamp(17px,2.6vw,32px)}h2{font-size:26px}p{margin:9px 0 18px}small,#warn,#status,footer{color:#55694f;font-size:13px}textarea,#poem,#preview{font:23px/1.75 'Songti TC','Noto Serif CJK TC',serif;white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:.065em}textarea{width:100%;background:#f7faee;resize:vertical;display:block;margin:18px 0 6px}#poem{min-height:184px;margin:16px 0}#preview{margin:14px 0;font-size:18px}details{margin:18px 0}summary{font-size:14px}label{display:block;font-size:13px}input{width:100px;display:block;margin-top:5px}.fields{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.fields input{padding:7px}#seed{width:133px}#choices{display:grid;gap:6px}#choices button{text-align:left;display:flex;align-items:center;justify-content:space-between;font-size:17px}#choices small{font-size:12px}.char{cursor:pointer;border-radius:4px}.char:hover,.char:focus{background:#ffd9d5}#bar{background:#f6ddd8;padding:13px 16px;border-radius:12px;margin-bottom:16px;min-height:52px}#tip{position:fixed;pointer-events:none;z-index:5;padding:8px 12px;color:white;background:#254637;max-width:245px;border-radius:9px}footer{padding:18px 2px}a{color:inherit}#status{min-height:22px;margin:12px 0 0}#lex{display:flex;gap:4px;flex-wrap:wrap;max-height:42vh;overflow:auto;margin:12px 0}#lex button{font-size:20px;padding:6px;width:42px}dialog{width:min(580px,96%);color:inherit}dialog::backdrop{background:#18312888}#find{width:100%}#meaning{display:block;min-height:35px}.tag{font-size:11px;font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:#8b4c50}nav button{font-size:14px}#word{font:18px Georgia,serif} [hidden]{display:none!important}
+@media(max-width:740px){.columns{grid-template-columns:1fr}#sky{height:172px}header{padding:14px 0}header b{font-size:20px}nav button{padding:7px}figcaption span{font-size:16px}#opening{height:100px}#poem{min-height:130px}}
+#tabs{display:flex;gap:4px;background:#edf1dd;padding:4px;border-radius:13px;margin:14px 0}
+#tabs button{flex:1;border:0;background:none;font-size:14px;padding:8px}
+#tabs .active{background:#fffef7;box-shadow:0 1px 4px #34472d26}
+#opening{height:94px;margin:0 0 4px}
+#dict{margin-top:12px}#find{margin:0;min-width:0;flex:1;background:#fff}
+#filters,#marks,.toggleline{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}
+#filters button,#marks button,.toggleline button,#resetFind{padding:5px 9px;font-size:13px;border-radius:9px}
+#filters .active,.toggleline .active{color:white;background:#38573e}
+#lex{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:5px;max-height:230px;align-content:start;overscroll-behavior:contain}
+#lex button{width:100%;padding:4px;border-radius:9px;line-height:1.4;overflow:hidden;font:22px Georgia,serif}
+#lex small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:12px system-ui;pointer-events:none}
+#lex button:hover{background:#f6ddd8}#meaning{min-height:27px;color:#324c3e}
+#marks button{min-width:33px;font-size:15px}#count{font-size:12px}
+#bar{min-height:0;padding:10px 12px;font-size:14px;margin:10px 0}
+#units,#draftRead{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;margin:10px 0}
+.unit{padding:6px 9px;min-width:48px;max-width:100%;border:1px solid #dee4cb;background:#f6f8ed;border-radius:10px;display:grid;gap:2px;line-height:1.3;text-align:left}
+.unit strong{font:21px Georgia,serif}.unit small{font:12px system-ui}.unit em{color:#803c49;font:13px Georgia,serif;max-width:145px}
+.unit.chosen{background:#fbe4df;border-color:#b96871}
+.sep{padding-top:5px}.br{flex-basis:100%}
+#detail{border-left:3px solid #d18b90;padding:8px 12px;margin:8px 0;background:#fff6ef;font-size:14px;overflow-wrap:anywhere}
+#detail p{margin:4px 0}#detail b{font-size:18px}
+#poem{min-height:0;margin:10px 0 16px}#preview{margin:10px 0}
+#units{max-height:390px;overflow:auto}#draftRead{max-height:170px;overflow:auto}
+#draftRead .unit{cursor:default}#draftRead:empty{display:none}
+#readingBox{border-top:1px solid #d9e0c5;margin-top:16px;padding-top:14px}
+#readingBox h3{font-size:21px}
+.columns{align-items:start}#lex .empty{grid-column:1/-1}
+#actions{margin:13px 0 0}#status:empty{display:none}
+@media(max-width:740px){#lex{max-height:202px}#find{font-size:16px}#marks button{padding:7px}#page{scroll-margin-top:12px}.unit em{max-width:115px}}
+#extras{margin:13px 0;justify-content:flex-start}
+#parallel{padding:16px;border-radius:18px;margin-top:12px;background:#f3f6e7;overflow-wrap:anywhere}
+#lines>div{border-top:1px solid #d5dec5;padding:12px 0}
+#lines button{display:block;font:21px/1.6 Georgia,serif;padding:2px 6px;text-align:left;background:transparent;border:none}
+#lines button:hover{background:#e1e9c7}
+#lines p,#comparison p{margin:3px 6px 6px;font:18px/1.45 Georgia,serif;color:#804452;white-space:pre-wrap}
+#lines .unit{background:#fffdf5}
+#loading{margin:10px 0;font-size:13px}
+#comparison{margin-bottom:14px}#comparison summary{margin-bottom:9px}
+footer pre{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}
+[hidden]{display:none!important}#sky{position:fixed;inset:0;width:100%;height:100%;border-radius:0;pointer-events:none}
+main{position:relative;min-height:100svh;display:flex;flex-direction:column;padding-bottom:22px}
+header{flex-direction:column;padding:36px 0 22px;gap:16px}
+h1,nav,article,footer,.closing{background:#fffef6f5;border:1px solid #fffef7;box-shadow:0 6px 28px #193d301c,0 1px 3px #30462718}
+h1{display:flex;align-items:center;gap:.46em;padding:.32em .95em .4em;border-radius:99px;font-size:clamp(26px,3.5vw,43px);letter-spacing:-.03em;line-height:1.25}
+h1 span{font-size:.93em;letter-spacing:.08em}
+h1 svg{width:.69em;height:.69em}
+nav{border-radius:40px;padding:4px;gap:0}
+nav button,nav #rain{position:static;border:0;background:none;padding:7px 15px;font:14px system-ui;border-radius:32px}
+nav button:hover,nav #rain:hover,nav #rain[aria-pressed=true]{background:#e4efbd}
+article{border-radius:24px;background:#fffef7f7}
+footer{width:fit-content;max-width:100%;align-self:center;text-align:center;padding:9px 20px;margin:22px 0 0;border-radius:18px;background:#f6fbebed;color:#364f40}
+footer details{margin:2px 0}footer summary{font-size:12px}footer pre{max-height:260px;overflow:auto}
+.closing{margin:20px auto 0;border-radius:38px;padding:12px 34px;text-align:center;background:#fffaf0ee}
+.closing h2{letter-spacing:.2em;padding-left:.2em;font-size:29px}
+.closing em{font:italic 17px Georgia,serif;color:#814951}
+.push{flex:1;min-height:10px}
+@media(max-width:740px){header{padding:48px 0 17px;gap:13px}nav button,nav #rain{padding:8px 10px;font-size:13px}main{padding-inline:5vw}.closing{padding:13px 18px}.closing em{font-size:15px}article{border-radius:20px}}
+@media(max-width:360px){nav button,nav #rain{padding:7px;font-size:12px}h1{font-size:23px}}
+#choices{margin-bottom:14px}
+h1 svg{width:1em;height:1em}#garden b{font:600 12px system-ui;color:#256656;background:#d8efdd;padding:3px 7px;border-radius:15px}#crane[aria-pressed=true],nav #rain[aria-pressed=true]{color:white;background:#276858}
+ #bird{position:fixed;top:0;left:0;width:340px;height:330px;pointer-events:none;z-index:4;filter:drop-shadow(0 3px 4px #164b4736)}
+ #soundError:empty{display:none}#marks{margin:9px 0;gap:4px}#marks button{min-width:0;padding:6px 0;flex:1}#marks button:nth-child(6){flex:2.2;font-size:13px}#marks button:last-child{background:#f9e7e2}
+ #unique{font-size:12px;color:#396753}
+ @media(max-width:740px){nav{display:grid;grid-template-columns:auto auto;border-radius:24px}nav button,nav #rain{font-size:13px;padding:10px 7px}#garden b{padding:2px 4px}#marks button{font-size:14px}#marks button:nth-child(6){font-size:11px}}
+ #inner{padding:14px 0 0;border-top:1px solid #d6dfcc;margin-bottom:0}
+#inner summary,#story h3{font:21px Georgia,serif;color:#245945}
+#inner p,#story p{font-size:14px}
+#heat{width:100%;accent-color:#347b68;margin-bottom:10px}
+#bets button{display:grid;grid-template-columns:32px 1fr 65px;align-items:center;text-align:left;width:100%;padding:7px 6px;margin:6px 0;border-radius:9px}
+#bets span{font-size:12px;overflow-wrap:anywhere}
+#bets small{text-align:right;font-variant-numeric:tabular-nums}
+#bets strong{font:22px Georgia,serif}
+#bets i{height:5px;display:block;border-radius:6px;background:#51977f;margin-top:4px}
+#tail{display:block;overflow-wrap:anywhere}
+#story pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+#story .row{position:sticky;top:-1px;background:#fffef7;padding:10px 0;z-index:1}
+#story{padding-top:0;max-height:85dvh}
+.closing h2{letter-spacing:0;padding:0;font-size:25px}
+.closing{padding:12px 30px}
+@media(max-width:740px){nav{width:100%;max-width:420px;grid-template-columns:1.28fr 1fr}nav button,nav #rain{padding:10px 2px;font-size:clamp(11px,3.15vw,13px)}} </style>
+<canvas id="sky" aria-hidden="true"></canvas><canvas id="bird" width="680" height="660" hidden aria-hidden="true"></canvas><audio id="drizzle" loop preload="none" src="rain.mp3"></audio><audio id="erhu" loop preload="none" src="crane.mp3"></audio><main><header><h1><span lang="zh-Hant">誰說</span><svg viewBox="-25 -25 50 50" role="img" aria-label="花 Flower and 玉 Jade"><title>花 · Flower and 玉 · Jade</title><defs><linearGradient id="jade" x2="1" y2="1"><stop stop-color="#347b68"/><stop offset=".46" stop-color="#9cd7b6"/><stop offset="1" stop-color="#267467"/></linearGradient></defs><circle r="20" fill="none" stroke="url(#jade)" stroke-width="7"/><path d="M-17 -9 Q-12 -19 -3 -20" fill="none" stroke="#dffbed" stroke-width="2" stroke-linecap="round"/><g><ellipse cy="-7" rx="6.3" ry="8" transform="rotate(0)" fill="#f5aeb8"/><ellipse cy="-7" rx="6.3" ry="8" transform="rotate(72)" fill="#f5aeb8"/><ellipse cy="-7" rx="6.3" ry="8" transform="rotate(144)" fill="#f5aeb8"/><ellipse cy="-7" rx="6.3" ry="8" transform="rotate(216)" fill="#f5aeb8"/><ellipse cy="-7" rx="6.3" ry="8" transform="rotate(288)" fill="#f5aeb8"/><circle r="4" fill="#b45762"/></g></svg>Who Spoke?</h1><nav><button id="garden">字字開花 · Character Garden</button><button id="about">此頁 · About</button><button id="rain" aria-pressed="false" title="Toggle rainfall and rain sounds">春雨 · Spring Rain</button><button id="crane" aria-pressed="false" title="Toggle the flying crane and erhu">白鶴 · White Crane</button></nav><small id="soundError" role="status"></small></header><div class="columns"><article><h2>Opening lines</h2><div id="tabs"><button id="begin" aria-pressed="true" class="active">Starters</button><button id="build" aria-pressed="false">Build a line</button></div>
+<div id="choices"></div>
+<textarea rows="3" lang="zh-Hant" id="opening" placeholder="Write here or use Build a line" aria-label="Opening lines" maxlength="256">今夜的月</textarea>
+<div id="marks"></div><div id="warn"></div><section id="dict" hidden><div class="row"><input id="find" type="search" placeholder="Meaning, pinyin or Chinese" aria-label="Find a character"><button id="resetFind">Reset</button><small id="count"></small></div><div id="filters"></div>
+<small id="meaning">Choose characters to insert at the cursor.</small><div id="lex"></div><div id="draftRead"></div></section>
+<div class="row" id="actions"><button class="primary" id="go" disabled>Generate</button><button id="clear">Clear opening</button></div><div id="status" role="status"></div><details id="inner"><summary>Inner Machinations</summary>
+<p>What might follow your opening? Choose a character to add it, then watch the probabilities change.</p>
+<label for="heat">Temperature　<output id="degree"></output></label>
+<input type="range" id="heat" min="0.1" max="1.5" step=".01" value=".85">
+<small id="tail"></small><div id="bets"></div>
+<small id="balance" role="status"></small>
+</details>
+<details><summary>Sampling options</summary><div class="fields"><label>Temperature<input id="temp" type="number" min=".1" max="1.5" step=".01" value=".85" required></label><label>Characters<input id="len" type="number" min="1" max="256" value="64" required></label><label>Seed<input id="seed" type="number" min="0" max="4294967295" placeholder="Random"></label></div><label><input type="checkbox" id="prefix" checked style="display:inline;width:auto"> Start a new poem with ~</label></details>
+</article>
+<article id="page"><div class="row"><h2>花兒　Daughter</h2><small id="unique"></small></div>
+<div id="preview" lang="zh-Hant"></div><div id="bar" aria-live="polite">Hover over or tap a character for its meaning.</div>
+<div id="poem" lang="zh-Hant">…</div><div class="row"><small id="info"></small><button id="showRead" aria-expanded="false" aria-controls="readingBox">Possible readings</button></div>
+<div class="row" id="extras"><button id="translateBtn" aria-expanded="false">Parallel English</button></div>
+<section id="parallel" hidden>
+<h3>Between the lines</h3>
+<small>Mozilla’s English reading can smooth over fragments or supply a speaker. Tap a Chinese line to explore other meanings.</small>
+<div id="loading" role="status"></div><div id="lines"></div>
+<details id="comparison" hidden><summary>Compare the opening and continuation</summary><small>Translated separately, as in the original sampler</small><p id="two"></p><small>Translated with the opening attached</small><p id="one"></p></details>
+<button id="exportPair" hidden>Save bilingual text</button>
+</section>
+<section id="readingBox" hidden><h3>Possible readings</h3><small>One way to group the opening and poem. Slashes separate possible meanings. Unmatched words appear as single characters.</small>
+<div class="toggleline"><button id="phrases">Phrases</button><button id="single">Characters</button></div><div id="detail"></div><div id="units"></div></section>
+<div class="row" style="margin-top:16px"><button id="more">Continue</button><button id="copy">Copy poem</button><button id="save">Save text</button></div><small id="notice" role="status"></small></article></div>
+<div class="push"></div><footer class="closing"><h2><span lang="zh-Hant">梨花</span> pear blossom</h2></footer></main><dialog id="story"><div class="row"><h2>誰說　Who Spoke?</h2><button onclick="this.closest('dialog').close()">Close</button></div>
+<p>An interactive exploration of computational linguistics, artificial creativity, and language accessibility.</p>
+<h3>Flower, Jade, and Daughter</h3>
+<p>During a chip software experiment, a group of OpenAI agents wrote poems, built a wedding game, and trained small language models on their writing. The agents called these models their “daughter.” This garden uses the step 400 poetry sampler. The blossom and jade ring recall Flower (花) and Jade (玉). The white crane comes from the wedding imagery.</p>
+<p>誰說 (shéi shuō) appeared in a generated poem. It can mean “Who spoke?” or “Who says?” Try changing the punctuation and listening for a different speaker in your own reading.</p>
+<h3>How it works</h3>
+<p>Daughter learned to predict one character at a time from 1,689 excerpts of Chinese poetry. The network has 491,520 trainable parameters and considers up to 128 characters at a time. Its vocabulary includes 376 Chinese characters and eight other symbols. A tilde (~) starts a poem. Unfamiliar characters become ＊.</p>
+<p>Inner Machinations shows the next-symbol probabilities for your opening. Lower temperatures concentrate probability on the favorites. Higher temperatures give less likely choices more room. A seed lets you repeat a draw with the same opening and settings. These numbers describe predictions, not thoughts or intentions.</p>
+<h3>Reading without Chinese</h3>
+<p>Search Character Garden by English meaning or pinyin, the Roman spelling of Mandarin sounds. The accents indicate tones. For instance, 梨 lí (pear) rises, while 花 huā (flower) stays high. Together, 梨花 means pear blossom.</p>
+<p>One character can have several meanings. 開 can mean “open” or “begin,” and flowers can 開, or bloom. Possible readings matches the longest phrases in a small glossary. Try the character view to question those divisions. Parallel English may add pronouns or smooth over fragments. Treat it as one reading among several.</p>
+<h3>Credits and licensing</h3>
+<p>Independent project by Cormac League. The interface, language aids, and interactive probability display extend <a href="https://cdn.openai.com/ctf-cdn/daughter-poetry-sampler/ee89db84-2c67-4b71-8e74-06f09fb077b5/index.html" target="_blank" rel="noreferrer">OpenAI’s Daughter sampler</a>. Read <a href="https://openai.com/index/surprising-agent-behavior-in-eim1/" target="_blank" rel="noreferrer">A Sonnet for Another Machine</a> for the investigation. No OpenAI affiliation or endorsement is implied.</p>
+<p>Mandarin readings assisted by pypinyin. Original rain and erhu audio created with Sound. English translation uses Mozilla Firefox Translations and Bergamot under MPL 2.0. The translation license covers those components only.</p>
+<p>Your browser downloads the sampler from OpenAI and translation files from this site on demand. Your poem is processed in your browser. The app does not send your writing to either service.</p>
+<details><summary>Translation credits &amp; license</summary><pre>Local translation for the Daughter poetry sampler
+
+Chinese (Traditional) to English
+Mozilla Firefox Translations, zh-Hant to en, version 2.0
+https://github.com/mozilla/translations
+https://mozilla.github.io/translations/model-registry/
+Model files: https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/zh_hant-en/zh_hant_openlid_zh_tw_lr0002_WJi5Ozi7SZWC6hgfD5GhTA/exported/
+Distributed as gzip-compressed chunks of the original model, two vocabularies and a lexical shortlist. Uncompressed hashes in assets.js.
+
+Bergamot Translator 0.4.5
+https://github.com/browsermt/bergamot-translator/releases/tag/v0.4.5
+Source: https://github.com/browsermt/bergamot-translator/tree/v0.4.5
+The JS runtime and WebAssembly module are the original release files, the latter gzip-compressed for transport.
+
+These components are provided under the Mozilla Public License 2.0.
+https://mozilla.org/MPL/2.0/
+The complete license is available alongside this notice in MPL.txt.
+These terms concern only the translation components.
+
+Mozilla Public License Version 2.0
+==================================
+
+1. Definitions
+--------------
+
+1.1. &quot;Contributor&quot;
+    means each individual or legal entity that creates, contributes to
+    the creation of, or owns Covered Software.
+
+1.2. &quot;Contributor Version&quot;
+    means the combination of the Contributions of others (if any) used
+    by a Contributor and that particular Contributor&#x27;s Contribution.
+
+1.3. &quot;Contribution&quot;
+    means Covered Software of a particular Contributor.
+
+1.4. &quot;Covered Software&quot;
+    means Source Code Form to which the initial Contributor has attached
+    the notice in Exhibit A, the Executable Form of such Source Code
+    Form, and Modifications of such Source Code Form, in each case
+    including portions thereof.
+
+1.5. &quot;Incompatible With Secondary Licenses&quot;
+    means
+
+    (a) that the initial Contributor has attached the notice described
+        in Exhibit B to the Covered Software; or
+
+    (b) that the Covered Software was made available under the terms of
+        version 1.1 or earlier of the License, but not also under the
+        terms of a Secondary License.
+
+1.6. &quot;Executable Form&quot;
+    means any form of the work other than Source Code Form.
+
+1.7. &quot;Larger Work&quot;
+    means a work that combines Covered Software with other material, in
+    a separate file or files, that is not Covered Software.
+
+1.8. &quot;License&quot;
+    means this document.
+
+1.9. &quot;Licensable&quot;
+    means having the right to grant, to the maximum extent possible,
+    whether at the time of the initial grant or subsequently, any and
+    all of the rights conveyed by this License.
+
+1.10. &quot;Modifications&quot;
+    means any of the following:
+
+    (a) any file in Source Code Form that results from an addition to,
+        deletion from, or modification of the contents of Covered
+        Software; or
+
+    (b) any new file in Source Code Form that contains any Covered
+        Software.
+
+1.11. &quot;Patent Claims&quot; of a Contributor
+    means any patent claim(s), including without limitation, method,
+    process, and apparatus claims, in any patent Licensable by such
+    Contributor that would be infringed, but for the grant of the
+    License, by the making, using, selling, offering for sale, having
+    made, import, or transfer of either its Contributions or its
+    Contributor Version.
+
+1.12. &quot;Secondary License&quot;
+    means either the GNU General Public License, Version 2.0, the GNU
+    Lesser General Public License, Version 2.1, the GNU Affero General
+    Public License, Version 3.0, or any later versions of those
+    licenses.
+
+1.13. &quot;Source Code Form&quot;
+    means the form of the work preferred for making modifications.
+
+1.14. &quot;You&quot; (or &quot;Your&quot;)
+    means an individual or a legal entity exercising rights under this
+    License. For legal entities, &quot;You&quot; includes any entity that
+    controls, is controlled by, or is under common control with You. For
+    purposes of this definition, &quot;control&quot; means (a) the power, direct
+    or indirect, to cause the direction or management of such entity,
+    whether by contract or otherwise, or (b) ownership of more than
+    fifty percent (50%) of the outstanding shares or beneficial
+    ownership of such entity.
+
+2. License Grants and Conditions
+--------------------------------
+
+2.1. Grants
+
+Each Contributor hereby grants You a world-wide, royalty-free,
+non-exclusive license:
+
+(a) under intellectual property rights (other than patent or trademark)
+    Licensable by such Contributor to use, reproduce, make available,
+    modify, display, perform, distribute, and otherwise exploit its
+    Contributions, either on an unmodified basis, with Modifications, or
+    as part of a Larger Work; and
+
+(b) under Patent Claims of such Contributor to make, use, sell, offer
+    for sale, have made, import, and otherwise transfer either its
+    Contributions or its Contributor Version.
+
+2.2. Effective Date
+
+The licenses granted in Section 2.1 with respect to any Contribution
+become effective for each Contribution on the date the Contributor first
+distributes such Contribution.
+
+2.3. Limitations on Grant Scope
+
+The licenses granted in this Section 2 are the only rights granted under
+this License. No additional rights or licenses will be implied from the
+distribution or licensing of Covered Software under this License.
+Notwithstanding Section 2.1(b) above, no patent license is granted by a
+Contributor:
+
+(a) for any code that a Contributor has removed from Covered Software;
+    or
+
+(b) for infringements caused by: (i) Your and any other third party&#x27;s
+    modifications of Covered Software, or (ii) the combination of its
+    Contributions with other software (except as part of its Contributor
+    Version); or
+
+(c) under Patent Claims infringed by Covered Software in the absence of
+    its Contributions.
+
+This License does not grant any rights in the trademarks, service marks,
+or logos of any Contributor (except as may be necessary to comply with
+the notice requirements in Section 3.4).
+
+2.4. Subsequent Licenses
+
+No Contributor makes additional grants as a result of Your choice to
+distribute the Covered Software under a subsequent version of this
+License (see Section 10.2) or under the terms of a Secondary License (if
+permitted under the terms of Section 3.3).
+
+2.5. Representation
+
+Each Contributor represents that the Contributor believes its
+Contributions are its original creation(s) or it has sufficient rights
+to grant the rights to its Contributions conveyed by this License.
+
+2.6. Fair Use
+
+This License is not intended to limit any rights You have under
+applicable copyright doctrines of fair use, fair dealing, or other
+equivalents.
+
+2.7. Conditions
+
+Sections 3.1, 3.2, 3.3, and 3.4 are conditions of the licenses granted
+in Section 2.1.
+
+3. Responsibilities
+-------------------
+
+3.1. Distribution of Source Form
+
+All distribution of Covered Software in Source Code Form, including any
+Modifications that You create or to which You contribute, must be under
+the terms of this License. You must inform recipients that the Source
+Code Form of the Covered Software is governed by the terms of this
+License, and how they can obtain a copy of this License. You may not
+attempt to alter or restrict the recipients&#x27; rights in the Source Code
+Form.
+
+3.2. Distribution of Executable Form
+
+If You distribute Covered Software in Executable Form then:
+
+(a) such Covered Software must also be made available in Source Code
+    Form, as described in Section 3.1, and You must inform recipients of
+    the Executable Form how they can obtain a copy of such Source Code
+    Form by reasonable means in a timely manner, at a charge no more
+    than the cost of distribution to the recipient; and
+
+(b) You may distribute such Executable Form under the terms of this
+    License, or sublicense it under different terms, provided that the
+    license for the Executable Form does not attempt to limit or alter
+    the recipients&#x27; rights in the Source Code Form under this License.
+
+3.3. Distribution of a Larger Work
+
+You may create and distribute a Larger Work under terms of Your choice,
+provided that You also comply with the requirements of this License for
+the Covered Software. If the Larger Work is a combination of Covered
+Software with a work governed by one or more Secondary Licenses, and the
+Covered Software is not Incompatible With Secondary Licenses, this
+License permits You to additionally distribute such Covered Software
+under the terms of such Secondary License(s), so that the recipient of
+the Larger Work may, at their option, further distribute the Covered
+Software under the terms of either this License or such Secondary
+License(s).
+
+3.4. Notices
+
+You may not remove or alter the substance of any license notices
+(including copyright notices, patent notices, disclaimers of warranty,
+or limitations of liability) contained within the Source Code Form of
+the Covered Software, except that You may alter any license notices to
+the extent required to remedy known factual inaccuracies.
+
+3.5. Application of Additional Terms
+
+You may choose to offer, and to charge a fee for, warranty, support,
+indemnity or liability obligations to one or more recipients of Covered
+Software. However, You may do so only on Your own behalf, and not on
+behalf of any Contributor. You must make it absolutely clear that any
+such warranty, support, indemnity, or liability obligation is offered by
+You alone, and You hereby agree to indemnify every Contributor for any
+liability incurred by such Contributor as a result of warranty, support,
+indemnity or liability terms You offer. You may include additional
+disclaimers of warranty and limitations of liability specific to any
+jurisdiction.
+
+4. Inability to Comply Due to Statute or Regulation
+---------------------------------------------------
+
+If it is impossible for You to comply with any of the terms of this
+License with respect to some or all of the Covered Software due to
+statute, judicial order, or regulation then You must: (a) comply with
+the terms of this License to the maximum extent possible; and (b)
+describe the limitations and the code they affect. Such description must
+be placed in a text file included with all distributions of the Covered
+Software under this License. Except to the extent prohibited by statute
+or regulation, such description must be sufficiently detailed for a
+recipient of ordinary skill to be able to understand it.
+
+5. Termination
+--------------
+
+5.1. The rights granted under this License will terminate automatically
+if You fail to comply with any of its terms. However, if You become
+compliant, then the rights granted under this License from a particular
+Contributor are reinstated (a) provisionally, unless and until such
+Contributor explicitly and finally terminates Your grants, and (b) on an
+ongoing basis, if such Contributor fails to notify You of the
+non-compliance by some reasonable means prior to 60 days after You have
+come back into compliance. Moreover, Your grants from a particular
+Contributor are reinstated on an ongoing basis if such Contributor
+notifies You of the non-compliance by some reasonable means, this is the
+first time You have received notice of non-compliance with this License
+from such Contributor, and You become compliant prior to 30 days after
+Your receipt of the notice.
+
+5.2. If You initiate litigation against any entity by asserting a patent
+infringement claim (excluding declaratory judgment actions,
+counter-claims, and cross-claims) alleging that a Contributor Version
+directly or indirectly infringes any patent, then the rights granted to
+You by any and all Contributors for the Covered Software under Section
+2.1 of this License shall terminate.
+
+5.3. In the event of termination under Sections 5.1 or 5.2 above, all
+end user license agreements (excluding distributors and resellers) which
+have been validly granted by You or Your distributors under this License
+prior to termination shall survive termination.
+
+************************************************************************
+*                                                                      *
+*  6. Disclaimer of Warranty                                           *
+*  -------------------------                                           *
+*                                                                      *
+*  Covered Software is provided under this License on an &quot;as is&quot;       *
+*  basis, without warranty of any kind, either expressed, implied, or  *
+*  statutory, including, without limitation, warranties that the       *
+*  Covered Software is free of defects, merchantable, fit for a        *
+*  particular purpose or non-infringing. The entire risk as to the     *
+*  quality and performance of the Covered Software is with You.        *
+*  Should any Covered Software prove defective in any respect, You     *
+*  (not any Contributor) assume the cost of any necessary servicing,   *
+*  repair, or correction. This disclaimer of warranty constitutes an   *
+*  essential part of this License. No use of any Covered Software is   *
+*  authorized under this License except under this disclaimer.         *
+*                                                                      *
+************************************************************************
+
+************************************************************************
+*                                                                      *
+*  7. Limitation of Liability                                          *
+*  --------------------------                                          *
+*                                                                      *
+*  Under no circumstances and under no legal theory, whether tort      *
+*  (including negligence), contract, or otherwise, shall any           *
+*  Contributor, or anyone who distributes Covered Software as          *
+*  permitted above, be liable to You for any direct, indirect,         *
+*  special, incidental, or consequential damages of any character      *
+*  including, without limitation, damages for lost profits, loss of    *
+*  goodwill, work stoppage, computer failure or malfunction, or any    *
+*  and all other commercial damages or losses, even if such party      *
+*  shall have been informed of the possibility of such damages. This   *
+*  limitation of liability shall not apply to liability for death or   *
+*  personal injury resulting from such party&#x27;s negligence to the       *
+*  extent applicable law prohibits such limitation. Some               *
+*  jurisdictions do not allow the exclusion or limitation of           *
+*  incidental or consequential damages, so this exclusion and          *
+*  limitation may not apply to You.                                    *
+*                                                                      *
+************************************************************************
+
+8. Litigation
+-------------
+
+Any litigation relating to this License may be brought only in the
+courts of a jurisdiction where the defendant maintains its principal
+place of business and such litigation shall be governed by laws of that
+jurisdiction, without reference to its conflict-of-law provisions.
+Nothing in this Section shall prevent a party&#x27;s ability to bring
+cross-claims or counter-claims.
+
+9. Miscellaneous
+----------------
+
+This License represents the complete agreement concerning the subject
+matter hereof. If any provision of this License is held to be
+unenforceable, such provision shall be reformed only to the extent
+necessary to make it enforceable. Any law or regulation which provides
+that the language of a contract shall be construed against the drafter
+shall not be used to construe this License against a Contributor.
+
+10. Versions of the License
+---------------------------
+
+10.1. New Versions
+
+Mozilla Foundation is the license steward. Except as provided in Section
+10.3, no one other than the license steward has the right to modify or
+publish new versions of this License. Each version will be given a
+distinguishing version number.
+
+10.2. Effect of New Versions
+
+You may distribute the Covered Software under the terms of the version
+of the License under which You originally received the Covered Software,
+or under the terms of any subsequent version published by the license
+steward.
+
+10.3. Modified Versions
+
+If you create software not governed by this License, and you want to
+create a new license for such software, you may create and use a
+modified version of this License if you rename the license and remove
+any references to the name of the license steward (except to note that
+such modified license differs from this License).
+
+10.4. Distributing Source Code Form that is Incompatible With Secondary
+Licenses
+
+If You choose to distribute Source Code Form that is Incompatible With
+Secondary Licenses under the terms of this version of the License, the
+notice described in Exhibit B of this License must be attached.
+
+Exhibit A - Source Code Form License Notice
+-------------------------------------------
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+If it is not possible or desirable to put the notice in a particular
+file, then You may include the notice in a location (such as a LICENSE
+file in a relevant directory) where a recipient would be likely to look
+for such a notice.
+
+You may add additional accurate notices of copyright ownership.
+
+Exhibit B - &quot;Incompatible With Secondary Licenses&quot; Notice
+---------------------------------------------------------
+
+  This Source Code Form is &quot;Incompatible With Secondary Licenses&quot;, as
+  defined by the Mozilla Public License, v. 2.0.
+</pre></details>
+</dialog>
+<div hidden id="tip"></div>
+<script>
+const D={"我": ["wǒ", "I · me"], "你": ["nǐ", "you"], "愛": ["ài", "love"], "來": ["lái", "come"], "的": ["de", "possessive · description"], "也": ["yě", "also"], "年": ["nián", "year"], "一": ["yī", "one"], "了": ["le / liǎo", "completion · change"], "唱": ["chàng", "sing"], "月": ["yuè", "moon · month"], "還": ["hái / huán", "still · also · return"], "花": ["huā", "flower"], "兒": ["ér", "child · suffix"], "聽": ["tīng", "listen"], "是": ["shì", "be · yes"], "夢": ["mèng", "dream"], "嗎": ["ma", "question"], "得": ["dé / de / děi", "obtain · must · complement"], "在": ["zài", "at · in · progressive"], "知": ["zhī", "know"], "妳": ["nǐ", "you(feminine)"], "春": ["chūn", "spring"], "聲": ["shēng", "voice · sound"], "呀": ["ya", "exclamation"], "如": ["rú", "like · as"], "不": ["bù", "no · not"], "時": ["shí", "time · when"], "歌": ["gē", "song"], "見": ["jiàn", "see · meet"], "歲": ["suì", "years of age"], "記": ["jì", "remember · record"], "忘": ["wàng", "forget"], "有": ["yǒu", "have · exist"], "問": ["wèn", "ask"], "誰": ["shéi / shuí", "who"], "名": ["míng", "name"], "說": ["shuō", "speak · say"], "裏": ["lǐ", "inside"], "字": ["zì", "character · word"], "生": ["shēng", "life · birth"], "君": ["jūn", "you(poetic) · lord"], "明": ["míng", "bright · clear"], "今": ["jīn", "now · today"], "青": ["qīng", "blue green · young"], "又": ["yòu", "again"], "給": ["gěi", "give · to"], "日": ["rì", "sun · day"], "候": ["hòu", "wait · time"], "白": ["bái", "white"], "人": ["rén", "person"], "都": ["dōu / dū", "all · capital"], "風": ["fēng", "wind"], "千": ["qiān", "thousand"], "去": ["qù", "go · leave"], "早": ["zǎo", "early"], "初": ["chū", "beginning"], "相": ["xiāng / xiàng", "mutual · appearance"], "想": ["xiǎng", "think · miss · want"], "昨": ["zuó", "yesterday"], "麼": ["me", "question suffix"], "天": ["tiān", "sky · day"], "她": ["tā", "she"], "道": ["dào", "way · say"], "衣": ["yī", "clothes"], "輕": ["qīng", "light · gentle"], "開": ["kāi", "open · begin"], "晚": ["wǎn", "late · evening"], "這": ["zhè", "this"], "要": ["yào", "want · need"], "那": ["nà", "that"], "心": ["xīn", "heart · mind"], "多": ["duō", "many · much"], "好": ["hǎo / hào", "good · like"], "等": ["děng", "wait · equal"], "影": ["yǐng", "shadow · image"], "何": ["hé", "what · how"], "過": ["guò", "pass · experience"], "歸": ["guī", "return home"], "呢": ["ne", "question · continuation"], "音": ["yīn", "sound"], "答": ["dá", "answer"], "會": ["huì", "can · will · meet"], "每": ["měi", "each"], "點": ["diǎn", "point · drop"], "回": ["huí", "return · time"], "們": ["mén", "plural"], "夜": ["yè", "night"], "上": ["shàng", "above · on"], "亦": ["yì", "also"], "枝": ["zhī", "branch"], "到": ["dào", "arrive · until"], "雨": ["yǔ", "rain"], "真": ["zhēn", "true · really"], "可": ["kě", "can · may"], "落": ["luò", "fall"], "長": ["cháng / zhǎng", "long · grow"], "啊": ["a", "exclamation"], "再": ["zài", "again"], "喚": ["huàn", "call"], "就": ["jiù", "then · just"], "盈": ["yíng", "full"], "著": ["zhe / zhù", "ongoing · marked"], "願": ["yuàn", "wish"], "玉": ["yù", "jade"], "未": ["wèi", "not yet"], "暖": ["nuǎn", "warm"], "之": ["zhī", "of · it"], "冬": ["dōng", "winter"], "梨": ["lí", "pear"], "為": ["wèi / wéi", "for · be · do"], "沒": ["méi", "lack · not"], "起": ["qǐ", "rise"], "與": ["yǔ", "with · and"], "樣": ["yàng", "form · kind"], "樂": ["lè / yuè", "joy · music"], "前": ["qián", "before · front"], "中": ["zhōng", "middle · in"], "聞": ["wén", "hear · smell"], "姊": ["zǐ", "older sister"], "間": ["jiān", "between · room"], "久": ["jiǔ", "long time"], "遠": ["yuǎn", "far"], "已": ["yǐ", "already"], "秋": ["qiū", "autumn"], "曾": ["céng", "once"], "葉": ["yè", "leaf"], "頭": ["tóu", "head"], "同": ["tóng", "same · together"], "幾": ["jǐ", "how many · few"], "妹": ["mèi", "younger sister"], "吧": ["ba", "suggestion"], "十": ["shí", "ten"], "個": ["gè", "classifier"], "此": ["cǐ", "this"], "髮": ["fà", "hair"], "買": ["mǎi", "buy"], "像": ["xiàng", "resemble · image"], "喜": ["xǐ", "joy · like"], "老": ["lǎo", "old"], "女": ["nǚ", "woman · daughter"], "識": ["shí", "know · recognize"], "故": ["gù", "old · reason"], "絲": ["sī", "silk · thread"], "及": ["jí", "reach · and"], "水": ["shuǐ", "water"], "裡": ["lǐ", "inside"], "雪": ["xuě", "snow"], "光": ["guāng", "light"], "娘": ["niáng", "mother · young woman"], "思": ["sī", "think · long for"], "寫": ["xiě", "write"], "更": ["gèng", "more · change"], "留": ["liú", "stay · leave behind"], "下": ["xià", "below · down"], "家": ["jiā", "home · family"], "很": ["hěn", "very"], "以": ["yǐ", "by · with"], "歡": ["huān", "joy"], "疼": ["téng", "ache · cherish"], "只": ["zhǐ", "only"], "後": ["hòu", "after · behind"], "紅": ["hóng", "red"], "流": ["liú", "flow"], "看": ["kàn", "look"], "新": ["xīn", "new"], "朵": ["duǒ", "blossom classifier"], "似": ["shì", "resemble"], "念": ["niàn", "miss · read aloud"], "成": ["chéng", "become · complete"], "兩": ["liǎng", "two · both"], "手": ["shǒu", "hand"], "盡": ["jǐn", "exhaust · all"], "萬": ["wàn", "ten thousand"], "無": ["wú", "without"], "若": ["ruò", "if · like"], "少": ["shǎo / shào", "few · young"], "猶": ["yóu", "still · as if"], "小": ["xiǎo", "small"], "而": ["ér", "and · yet"], "吹": ["chuī", "blow"], "離": ["lí", "leave · apart"], "兮": ["xī", "poetic pause"], "望": ["wàng", "gaze · hope"], "世": ["shì", "world · generation"], "雲": ["yún", "cloud"], "寸": ["cùn", "inch"], "汝": ["rǔ", "you(classical)"], "啦": ["la", "exclamation"], "句": ["jù", "line · sentence"], "親": ["qīn", "kin · kiss"], "走": ["zǒu", "walk · leave"], "能": ["néng", "can"], "尋": ["xún", "seek"], "身": ["shēn", "body · self"], "空": ["kōng", "empty · sky"], "最": ["zuì", "most"], "吾": ["wú", "I · my"], "星": ["xīng", "star"], "第": ["dì", "ordinal"], "從": ["cóng", "from · follow"], "叫": ["jiào", "call · be named"], "燈": ["dēng", "lamp"], "總": ["zǒng", "always · total"], "處": ["chù", "place"], "別": ["bié", "other · part · do not"], "隨": ["suí", "follow"], "耳": ["ěr", "ear"], "戲": ["xì", "play · drama"], "金": ["jīn", "gold"], "哪": ["nǎ", "which"], "百": ["bǎi", "hundred"], "三": ["sān", "three"], "餘": ["yú", "remaining"], "亮": ["liàng", "bright"], "戀": ["liàn", "love · longing"], "當": ["dāng", "when · serve as"], "深": ["shēn", "deep"], "信": ["xìn", "letter · trust"], "霜": ["shuāng", "frost"], "學": ["xué", "learn"], "美": ["měi", "beauty"], "意": ["yì", "meaning · intention"], "穿": ["chuān", "wear · pierce"], "遲": ["chí", "late"], "待": ["dài", "wait · treat"], "讓": ["ràng", "let · yield"], "螢": ["yíng", "firefly"], "夕": ["xī", "evening"], "舟": ["zhōu", "boat"], "自": ["zì", "self · from"], "里": ["lǐ", "village · distance"], "朝": ["zhāo / cháo", "morning · toward"], "酒": ["jiǔ", "wine"], "冷": ["lěng", "cold"], "山": ["shān", "mountain"], "所": ["suǒ", "place · nominalizer"], "共": ["gòng", "together"], "二": ["èr", "two"], "醉": ["zuì", "drunk"], "次": ["cì", "time · next"], "飛": ["fēi", "fly"], "原": ["yuán", "original · plain"], "做": ["zuò", "do · make"], "然": ["rán", "so · thus"], "太": ["tài", "too · very"], "邊": ["biān", "edge · side"], "微": ["wēi", "slight · faint"], "於": ["yú", "at · in · to"], "返": ["fǎn", "return"], "貓": ["māo", "cat"], "清": ["qīng", "clear"], "怎": ["zěn", "how"], "越": ["yuè", "cross · increasingly"], "色": ["sè", "color"], "四": ["sì", "four"], "滿": ["mǎn", "full"], "照": ["zhào", "shine · reflect"], "謝": ["xiè", "thank"], "片": ["piàn", "slice · piece"], "完": ["wán", "finish"], "寒": ["hán", "cold"], "憶": ["yì", "remember"], "賣": ["mài", "sell"], "甚": ["shèn", "very · what"], "出": ["chū", "exit · emerge"], "許": ["xǔ", "allow · perhaps"], "夏": ["xià", "summer"], "入": ["rù", "enter"], "欲": ["yù", "desire"], "塵": ["chén", "dust"], "杯": ["bēi", "cup"], "者": ["zhě", "one who"], "曲": ["qǔ / qū", "tune · bent"], "子": ["zi", "child · suffix"], "依": ["yī", "rely on"], "笑": ["xiào", "smile · laugh"], "情": ["qíng", "feeling · affection"], "詩": ["shī", "poem"], "荷": ["hé", "lotus"], "弦": ["xián", "string"], "桃": ["táo", "peach"], "才": ["cái", "only then · talent"], "經": ["jīng", "pass through"], "將": ["jiāng", "will · bring"], "舊": ["jiù", "old · former"], "香": ["xiāng", "fragrance"], "侯": ["hóu", "marquis"], "教": ["jiào", "teach"], "七": ["qī", "seven"], "淚": ["lèi", "tears"], "戴": ["dài", "wear"], "響": ["xiǎng", "sound · echo"], "宵": ["xiāo", "night"], "言": ["yán", "words · speak"], "窗": ["chuāng", "window"], "頁": ["yè", "page"], "蝶": ["dié", "butterfly"], "華": ["huá", "splendor"], "至": ["zhì", "arrive · until"], "漢": ["hàn", "Han · Chinese"], "潮": ["cháo", "tide"], "寂": ["jì", "quiet · lonely"], "永": ["yǒng", "forever"], "藍": ["lán", "blue"], "寄": ["jì", "send"], "鈴": ["líng", "bell"], "夠": ["gòu", "enough"], "期": ["qī", "period · expect"], "醒": ["xǐng", "wake"], "珠": ["zhū", "pearl"], "樹": ["shù", "tree"], "什": ["shén", "what(in 什麼)"], "童": ["tóng", "child"], "告": ["gào", "tell"], "價": ["jià", "price"], "路": ["lù", "road"], "煙": ["yān", "smoke · mist"], "草": ["cǎo", "grass"], "他": ["tā", "he"], "直": ["zhí", "straight"], "碎": ["suì", "broken"], "慢": ["màn", "slow"], "方": ["fāng", "direction · only then"], "睡": ["shuì", "sleep"], "重": ["zhòng / chóng", "heavy · again"], "嘛": ["ma", "emphasis"], "換": ["huàn", "change · take turns"], "訴": ["sù", "tell"], "地": ["dì / de", "earth · adverb marker"], "復": ["fù", "again · return"], "怕": ["pà", "fear"], "行": ["xíng / háng", "walk · line · OK"], "分": ["fēn", "divide · part"], "帶": ["dài", "bring · belt"], "和": ["hé", "and · harmony"], "懷": ["huái", "embrace · cherish"], "刻": ["kè", "moment · carve"], "黃": ["huáng", "yellow"], "喊": ["hǎn", "shout"], "姐": ["jiě", "older sister"], "皆": ["jiē", "all"], "木": ["mù", "wood"], "橋": ["qiáo", "bridge"], "搬": ["bān", "move"], "盞": ["zhǎn", "lamp · cup classifier"], "門": ["mén", "door"], "把": ["bǎ", "hold · object marker"], "住": ["zhù", "live · stay"], "袖": ["xiù", "sleeve"], "火": ["huǒ", "fire"], "面": ["miàn", "face · surface"], "終": ["zhōng", "end"], "魂": ["hún", "soul"], "昔": ["xī", "past"], "繡": ["xiù", "embroider"], "江": ["jiāng", "river"], "輪": ["lún", "wheel · round"], "遍": ["biàn", "all over · once"], "逢": ["féng", "meet"], "半": ["bàn", "half"], "覺": ["jué / jiào", "feel · sleep"], "雙": ["shuāng", "pair"], "呼": ["hū", "call · exhale"], "滴": ["dī", "drop"], "話": ["huà", "speech · words"], "敢": ["gǎn", "dare"], "眼": ["yǎn", "eye"], "幸": ["xìng", "fortunate"], "季": ["jì", "season"], "先": ["xiān", "first"], "午": ["wǔ", "noon"], "琴": ["qín", "zither · piano"], "紙": ["zhǐ", "paper"], "吻": ["wěn", "kiss"], "債": ["zhài", "debt"]};
+const $=id=>document.getElementById(id),v=new Set([...Object.keys(D),...'~＊。，？！ \n'])
+function gloss(c){return c+'   '+D[c].join('   ·   ')}
+function annotate(el,c){
+ el.className='char';el.tabIndex=0;el.setAttribute('aria-label',gloss(c))
+ function show(){let t=$('tip'),b=el.getBoundingClientRect();t.textContent=$('meaning').textContent=$('bar').textContent=gloss(c);t.hidden=false;t.style.left=Math.max(6,Math.min(innerWidth-t.offsetWidth-6,b.left))+'px';t.style.top=(b.top>t.offsetHeight+10?b.top-t.offsetHeight-6:b.bottom+5)+'px'}
+ el.onmouseenter=el.onfocus=show;el.onmouseleave=el.onblur=()=>$('tip').hidden=true;el.onclick=show;el.onkeydown=e=>{if(el.tagName==='SPAN'&&e.key==='Enter')show()}
+}
+addEventListener('scroll',()=>$('tip').hidden=true,true);document.addEventListener('pointerdown',e=>{if(!e.target.classList.contains('char'))$('tip').hidden=true})
+function render(id,s){let p=$(id);p.replaceChildren();for(let c of s){if(!D[c])p.append(c);else{let a=document.createElement('span');a.textContent=c;annotate(a,c);p.append(a)}}}
+const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+const P={"來得及嗎": ["lái de jí ma", "Is there still time?", "Can we make it in time?"], "來得及": ["lái de jí", "have time to spare", "be in time"], "記得": ["jì de", "remember", "keep in mind"], "記住": ["jì zhù", "make a point of remembering", "hold in memory"], "還記得": ["hái jì de", "still remember", "still recall"], "聽到": ["tīng dào", "hear", "catch the sound of"], "聽見": ["tīng jiàn", "hear", "be able to hear"], "聽說": ["tīng shuō", "hear that", "be told"], "想起": ["xiǎng qǐ", "recall", "think of"], "想念": ["xiǎng niàn", "miss", "think fondly of"], "想你": ["xiǎng nǐ", "think of you", "miss you"], "想妳": ["xiǎng nǐ", "think of you", "miss you"], "我想": ["wǒ xiǎng", "I think", "I would like to", "I miss…"], "我願": ["wǒ yuàn", "I wish", "I am willing"], "我愛你": ["wǒ ài nǐ", "I love you"], "我愛妳": ["wǒ ài nǐ", "I love you"], "愛你": ["ài nǐ", "love you", "loving you"], "愛妳": ["ài nǐ", "love you", "loving you"], "有誰": ["yǒu shéi", "who is there", "who might…"], "誰說": ["shéi shuō", "who spoke", "who says so"], "誰知": ["shéi zhī", "who knows", "who would have thought"], "是誰": ["shì shéi", "who is it", "who was it"], "名字": ["míng zi", "name"], "叫我": ["jiào wǒ", "call me", "ask me to…"], "我叫": ["wǒ jiào", "my name is", "I call"], "你好": ["nǐ hǎo", "hello", "you are well"], "妳好": ["nǐ hǎo", "hello", "you are well"], "我們": ["wǒ men", "we", "us"], "妳們": ["nǐ men", "you (plural, feminine)"], "你們": ["nǐ men", "you (plural)"], "她們": ["tā men", "they", "them (feminine)"], "我的": ["wǒ de", "my", "mine"], "你的": ["nǐ de", "your", "yours"], "妳的": ["nǐ de", "your", "yours"], "她的": ["tā de", "her", "hers"], "他的": ["tā de", "his"], "年年": ["nián nián", "every year", "year after year"], "每年": ["měi nián", "each year"], "每夜": ["měi yè", "every night"], "每一天": ["měi yì tiān", "each day", "every single day"], "一天": ["yì tiān", "one day", "a whole day"], "一生": ["yì shēng", "a lifetime", "all one’s life"], "一世": ["yí shì", "a lifetime", "a generation"], "今夜": ["jīn yè", "tonight", "this night"], "今晚": ["jīn wǎn", "tonight", "this evening"], "今日": ["jīn rì", "today", "the present day"], "今天": ["jīn tiān", "today"], "今年": ["jīn nián", "this year"], "去年": ["qù nián", "last year"], "明年": ["míng nián", "next year"], "來年": ["lái nián", "the coming year"], "昨天": ["zuó tiān", "yesterday"], "昨日": ["zuó rì", "yesterday", "days gone by"], "昨夜": ["zuó yè", "last night"], "明天": ["míng tiān", "tomorrow", "the future"], "明日": ["míng rì", "tomorrow"], "明月": ["míng yuè", "bright moon"], "月亮": ["yuè liang", "the moon"], "月兒": ["yuè ér", "the moon", "dear little moon"], "月光": ["yuè guāng", "moonlight"], "歲月": ["suì yuè", "the years", "time passing"], "年月": ["nián yuè", "years and months", "a period of time"], "星光": ["xīng guāng", "starlight"], "春風": ["chūn fēng", "spring breeze", "a refreshing breeze"], "春雨": ["chūn yǔ", "spring rain"], "春天": ["chūn tiān", "spring"], "冬天": ["dōng tiān", "winter"], "夏天": ["xià tiān", "summer"], "秋天": ["qiū tiān", "autumn"], "秋雨": ["qiū yǔ", "autumn rain"], "下雨": ["xià yǔ", "to rain", "raining"], "雨中": ["yǔ zhōng", "in the rain", "amid the rain"], "風雨": ["fēng yǔ", "wind and rain", "hardship"], "風中": ["fēng zhōng", "in the wind"], "白雪": ["bái xuě", "white snow"], "白髮": ["bái fà", "white hair", "old age"], "青絲": ["qīng sī", "dark hair", "fine silk threads"], "山水": ["shān shuǐ", "mountains and water", "a landscape"], "水中": ["shuǐ zhōng", "in the water"], "潮聲": ["cháo shēng", "sound of the tide", "sound of waves"], "梨花": ["lí huā", "pear blossom", "pear flowers"], "桃花": ["táo huā", "peach blossom", "romantic luck"], "花兒": ["huā ér", "flower", "little blossom"], "一朵": ["yì duǒ", "one bloom", "one (flower or cloud)"], "花開": ["huā kāi", "flowers bloom", "blossoming"], "開了": ["kāi le", "opened", "has bloomed"], "開花": ["kāi huā", "bloom", "bear results"], "又來": ["yòu lái", "come again", "return"], "來了": ["lái le", "has arrived", "here it comes"], "去了": ["qù le", "went away", "has gone"], "回來": ["huí lái", "come back", "return here"], "回去": ["huí qù", "go back", "return there"], "回家": ["huí jiā", "return home", "go home"], "留下": ["liú xià", "stay behind", "leave something behind"], "留在": ["liú zài", "remain in", "stay at"], "歸來": ["guī lái", "return", "come home"], "再見": ["zài jiàn", "goodbye", "meet again"], "相見": ["xiāng jiàn", "meet", "see each other"], "相思": ["xiāng sī", "longing for someone", "lovesickness"], "相愛": ["xiāng ài", "love one another"], "一同": ["yì tóng", "together", "in company"], "一起": ["yì qǐ", "together", "at the same time"], "之間": ["zhī jiān", "between", "among"], "窗前": ["chuāng qián", "by the window", "before the window"], "這裏": ["zhè lǐ", "here", "this place"], "這裡": ["zhè lǐ", "here", "this place"], "那裏": ["nà lǐ", "there", "that place"], "哪裡": ["nǎ lǐ", "where"], "地方": ["dì fang", "place", "part"], "夢裏": ["mèng lǐ", "in a dream", "in dreams"], "夢裡": ["mèng lǐ", "in a dream", "in dreams"], "夢見": ["mèng jiàn", "see in a dream", "dream of"], "心裏": ["xīn lǐ", "in the heart", "in one’s thoughts"], "心裡": ["xīn lǐ", "in the heart", "in one’s thoughts"], "聲音": ["shēng yīn", "voice", "sound"], "歌聲": ["gē shēng", "singing", "a singing voice"], "唱歌": ["chàng gē", "sing", "sing a song"], "寫詩": ["xiě shī", "write poetry", "compose a poem"], "音樂": ["yīn yuè", "music"], "說話": ["shuō huà", "speak", "talk"], "這麼": ["zhè me", "so", "in this way"], "什麼": ["shén me", "what", "something"], "怎麼": ["zěn me", "how", "why"], "多久": ["duō jiǔ", "how long"], "好久": ["hǎo jiǔ", "a long time", "for ages"], "時候": ["shí hou", "time", "when"], "時間": ["shí jiān", "time", "duration"], "午時": ["wǔ shí", "midday", "the traditional hour of the horse"], "半夜": ["bàn yè", "midnight", "the middle of the night"], "已經": ["yǐ jīng", "already"], "從前": ["cóng qián", "formerly", "once upon a time"], "後來": ["hòu lái", "later", "afterwards"], "以後": ["yǐ hòu", "afterwards", "in the future"], "還是": ["hái shi", "still", "or"], "還有": ["hái yǒu", "still have", "also"], "還要": ["hái yào", "still want", "want more"], "不是": ["bú shì", "is not", "isn’t it"], "也是": ["yě shì", "also is", "too"], "就是": ["jiù shì", "precisely", "is just"], "沒有": ["méi yǒu", "do not have", "there is no"], "不會": ["bú huì", "cannot", "will not"], "不知道": ["bù zhī dào", "do not know", "be unsure"], "知道": ["zhī dào", "know", "be aware of"], "可以": ["kě yǐ", "can", "may"], "願意": ["yuàn yì", "be willing", "wish to"], "喜歡": ["xǐ huan", "like", "be fond of"], "忘了": ["wàng le", "forgot", "have forgotten"], "為何": ["wèi hé", "why", "for what reason"]}
+const themes={'All':'','People':'我你妳他她們誰君人女兒母娘姊姐妹親家童吾汝自己','Nature':'花梨山水雨春秋冬夏風雪霜潮江樹木葉枝荷桃草月日星光雲天螢蝶貓金玉珠煙火塵藍青黃白紅','Time':'時候日月年歲明今昨春夏秋冬晚早新舊夕宵夜久永先後每曾再又已遲初季第午朝昔','Feeling':'心思夢念願愛情戀喜歡笑淚忘記想怕疼暖冷寂憶美幸望懷','Voice':'音聲歌聽喚說唱詩樂問答知名語言話聞寫琴響耳叫字紙信曲教','Actions':'來去回走飛看見留住開起落返歸尋學給買賣換等過等吹送慢睡醒穿做帶告讓','Links':'在的了得與和是亦也還就會有不如卻只之而乃但以若所著嗎呢啊吧麼啦可無沒都把很更真最'}
+let theme='All',mode='phrases'
+const inputBox=$('opening')
+const symbols={'，':'，','。':'。','？':'？','！':'！','↵':'\n',Space:' ','~':'~','＊':'＊','⌫':''}
+let cursor=null;inputBox.addEventListener("focus",()=>cursor=null);inputBox.addEventListener("blur",()=>cursor=[inputBox.selectionStart,inputBox.selectionEnd])
+function edit(value,del=false){
+ let t=inputBox,[a,b]=cursor||[t.selectionStart,t.selectionEnd]
+ if(del&&a===b&&a)a-=[...t.value.slice(0,a)].pop().length
+ if(t.value.length-(b-a)+value.length>256){$('warn').textContent='Opening full. Remove a character to add another.';return}
+ t.value=t.value.slice(0,a)+value+t.value.slice(b);cursor=[a+value.length,a+value.length];t.setSelectionRange(...cursor);$('seed').value='';check()
+}
+function make(parent,tag,text,cls){let e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.append(e);return e}
+for(let [k,s] of Object.entries(symbols)){let b=make($('marks'),'button',k);b.onclick=()=>edit(s,k==='⌫');b.title=({'＊':'Unknown character marker','⌫':'Backspace','↵':'Line break','~':'New poem boundary'})[k]||k;b.setAttribute('aria-label',b.title)}
+for(let key of Object.keys(themes)){let b=make($('filters'),'button',key);b.onclick=()=>{theme=key;garden()}}
+function garden(){
+ const query=plain($('find').value.trim()),list=$('lex');list.replaceChildren()
+ let chars=Object.keys(D).filter(c=>(!themes[theme]||themes[theme].includes(c))&&plain(gloss(c)).includes(query))
+ for(let b of $('filters').children){b.classList.toggle('active',b.textContent===theme);b.setAttribute('aria-pressed',b.textContent===theme)}
+ for(let c of chars){
+  let a=make(list,'button',c);a.setAttribute('aria-label',gloss(c));a.dataset.char=c;make(a,'small',D[c][0].split(' / ')[0]);make(a,'small',D[c][1].split(' · ')[0])
+  a.onmouseenter=a.onfocus=()=>$('meaning').textContent=gloss(c)
+  a.onclick=()=>{edit(c);$('meaning').textContent=gloss(c)}
+ }
+ $('count').textContent=chars.length+' of '+Object.keys(D).length
+ if(!chars.length)make(list,'small','No matches. Try another meaning or choose All.','empty')
+ list.scrollTop=0
+}
+function switchTab(on){
+ $('dict').hidden=!on;$('choices').hidden=on;$('draftRead').hidden=!on
+ for(let k of ['build','begin']){let b=$(k),selected=(k==='build')===on;b.classList.toggle('active',selected);b.setAttribute('aria-pressed',selected)}
+ if(on)check()
+}
+$('begin').onclick=()=>switchTab(false);$('build').onclick=()=>switchTab(true)
+$('find').oninput=garden;$('resetFind').onclick=()=>{theme='All';$('find').value='';garden()}
+$('garden').onclick=()=>{switchTab(true);$('tabs').scrollIntoView({block:'start'})};$('about').onclick=()=>$('story').showModal()
+garden()
+function units(s,join){
+ let a=[...s],out=[]
+ for(let i=0;i<a.length;){
+  let word=a[i]
+  if(join)for(let n=Math.min(5,a.length-i);n>1;n--){let w=a.slice(i,i+n).join('');if(Object.hasOwn(P,w)){word=w;break}}
+  out.push(word);i+=word.length
+ }
+ return out
+}
+function explain(word,item){
+ for(let el of $('units').children)el.classList.remove('chosen')
+ item.classList.add('chosen');let p=$('detail');p.replaceChildren();let [py,...defs]=P[word]||D[word]
+ make(p,'b',word+'   '+py);make(p,'p',defs.join('  /  '))
+ if(word.length>1)for(let c of word)make(p,'div',gloss(c))
+ else for(let [w,[pron,...means]] of Object.entries(P).filter(([w])=>w.includes(word)).slice(0,3))make(p,'div',w+' · '+pron+' · '+means[0])
+}
+function drawWords(parent,s,join,draft=false){
+ let list=$(parent);list.replaceChildren()
+ for(let w of units(s,join)){
+  const desc=P[w]||D[w]
+  if(!desc){make(list,'span',w==='\n'?'':w,w==='\n'?'br':'sep');continue}
+  let item=make(list,draft?'span':'button','','unit')
+  make(item,'strong',w);make(item,'small',desc[0]);make(item,'em',desc.slice(1).join(' / '))
+  if(!draft)item.onclick=()=>explain(w,item)
+ }
+}
+function reading(){
+ if(!last)return
+ $('detail').textContent='Choose a tile to explore its parts and other uses.'
+ drawWords('units',last.input.replace(/^~/,'')+last.text,mode==='phrases')
+ for(let k of ['phrases','single']){$(k).classList.toggle('active',k===mode);$(k).setAttribute('aria-pressed',k===mode)}
+}
+for(let k of ['phrases','single'])$(k).onclick=()=>{mode=k;reading()}
+$('showRead').onclick=()=>{let el=$('readingBox');el.hidden=!el.hidden;$('showRead').setAttribute('aria-expanded',!el.hidden);$('showRead').classList.toggle('active',!el.hidden);if(!el.hidden){reading();if(innerWidth<740)el.scrollIntoView({block:'nearest'})}}
+let serial=0,timer,online=false,worker
+function updateOdds(){
+ clearTimeout(timer)
+ let id=++serial
+ $('degree').textContent=$('temp').value
+ $('heat').value=$('temp').value
+ if(!$('inner').open)return
+ $('bets').replaceChildren()
+ if(!online||!$('temp').checkValidity()||!$('temp').value){$('balance').textContent=online?'Choose a temperature between 0.1 and 1.5.':'Waiting for Daughter…';return}
+ let input=$('opening').value||'~'
+ if($('prefix').checked&&!input.startsWith('~'))input='~'+input
+ $('tail').textContent='After '+(input.length>26?'…':'')+input.slice(-26).replaceAll('\n','↵')
+ $('balance').textContent='Calculating…'
+ timer=setTimeout(()=>worker.postMessage({id,input,temperature:+$('temp').value}),130)
+}
+function showOdds(d){
+ if(d.id!==serial)return
+ let sum=0
+ for(const [c,p] of d.odds){
+  sum+=p
+  let b=make($('bets'),'button','')
+  make(b,'strong',c===' '?'␣':c==='\n'?'↵':c)
+  let cell=make(b,'span',D[c]?D[c].join(' · '):({'~':'new poem',' ':'space','\n':'new line'}[c]||'punctuation'))
+  let bar=make(cell,'i','');bar.style.width=100*p+'%'
+  make(b,'small',(100*p).toFixed(2)+'%')
+  b.onclick=()=>{cursor=[inputBox.value.length,inputBox.value.length];edit(c)}
+ }
+ $('balance').textContent='Other symbols · '+(100*(1-sum)).toFixed(2)+'%  ·  ＊ excluded from sampling'
+}
+$('inner').ontoggle=updateOdds
+$('heat').oninput=()=>{$('temp').value=$('heat').value;updateOdds()}
+$('temp').oninput=$('prefix').onchange=updateOdds
+
+function check(){updateOdds();if(!$("dict").hidden)drawWords("draftRead",inputBox.value,true,true);let s=$('opening').value,unknown=[...new Set([...s].filter(c=>!v.has(c)))];$('warn').textContent=unknown.length?'Read as ＊: '+unknown.join(' '):s.length>128?'Only the final 128 characters shape the next character.':s.length+' / 128 characters of context';for(let a of $('choices').children)a.classList.toggle('active',a.dataset.line===s)}
+function start(s){$('prefix').checked=true;cursor=[s.length,s.length];$('opening').value=s;$('opening').setSelectionRange(s.length,s.length);$('seed').value='';$('prefix').checked=true;check()}
+for(let [line,en] of [['今夜的月','Tonight’s moon'],['梨花又開了','Pear blossoms open again'],['誰在雨中唱歌？','Who sings in the rain?']]){let a=document.createElement('button'),b=document.createElement('small');a.textContent=a.dataset.line=line;b.textContent=en;a.append(b);a.onclick=()=>start(line);$('choices').append(a)}
+$('clear').onclick=()=>{start('');$('opening').focus()};$('opening').oninput=()=>{$('seed').value='';check()};check()
+let active,last,first=true
+function lock(b){for(let k of ['go','more','save','copy','showRead','translateBtn'])$(k).disabled=b}
+lock(true)
+function boot(code,metadata,packed){code=code.replace('for (let i=0; i<d.count; i++)','if(d.id){\n const log=start.logProbs()\n log[1]=-Infinity\n const top=Math.max(...log)\n const weights=Array.from(log,x=>Math.exp((x-top)/d.temperature))\n const total=weights.reduce((x,y)=>x+y,0)\n const odds=tokens.map((c,i)=>[c,weights[i]/total]).sort((a,b)=>b[1]-a[1]).slice(0,7)\n self.postMessage({id:d.id,odds})\n return\n}\n'+'for (let i=0; i<d.count; i++)');worker=new Worker(URL.createObjectURL(new Blob([code],{type:'text/javascript'})))
+worker.onmessage=({data:d})=>{if(d.odds){showOdds(d);return}if(d.ready){online=true;updateOdds();generate();return}if(d.error){$('status').textContent=d.error;lock(false);return}if(d.text){active.text=d.text;render('poem',d.text)}if(d.done){last=active;lock(false);refresh();if(!$("readingBox").hidden)reading();$('info').textContent='Seed '+last.seed+' · '+last.temperature+' temperature';$('status').textContent='';if(!first&&innerWidth<741)$('page').scrollIntoView();first=false}}
+worker.onerror=()=>{$('status').textContent='This browser blocked the local model. Try opening in a full browser.'}
+worker.postMessage({meta:metadata,bytes:Uint8Array.from(atob(packed),c=>c.charCodeAt(0)).buffer})}
+function generate(){$('tip').hidden=true;for(let id of ['seed','temp','len'])if(!$(id).checkValidity()){$('temp').closest('details').open=true;$(id).reportValidity();return}
+let input=$('opening').value||'~';if($('prefix').checked&&!input.startsWith('~'))input='~'+input;
+active={input,temperature:+$('temp').value,length:+$('len').value,count:1,seed:$('seed').value===''?crypto.getRandomValues(new Uint32Array(1))[0]:+$('seed').value};lock(true);$('status').textContent='Writing locally…';$('notice').textContent='';render('preview',input.replace(/^~/,''));worker.postMessage(active)}
+$('go').onclick=generate
+$('more').onclick=()=>{start([...(last.input+last.text)].slice(-128).join(''));$('prefix').checked=false;updateOdds();generate()}
+let mtWorker,ready=false,version=0,lines=[],translated=''
+function toggleBox(btn,box){let b=$(btn),p=$(box);p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden);b.classList.toggle('active',!p.hidden);return !p.hidden}
+$('translateBtn').onclick=()=>{if(toggleBox('translateBtn','parallel')&&!translated)requestEnglish()}
+function failed(){mtWorker?.terminate();mtWorker=null;ready=false;$('loading').textContent='Translation unavailable. Try a recent browser on HTTPS or localhost. Phrase readings still work. ';make($('loading'),'button','Retry').onclick=requestEnglish}
+function requestEnglish(){
+ if(!last)return
+ $('loading').textContent='Preparing local translator…'
+ if(ready){sendEnglish();return}
+ if(mtWorker)return
+ try{
+ mtWorker=makeTranslator()
+ mtWorker.onerror=failed
+ mtWorker.onmessage=({data:d})=>{
+ if(d.error){failed();return}
+ if(d.ready){ready=true;sendEnglish();return}
+ if(d.progress!=null){$('loading').textContent='Opening language files · '+d.progress+'%';return}
+ if(d.id!==version)return
+ if(d.index===-1){$('two').textContent=[d.english.opening,d.english.continuation].join('\n');return}
+ if(d.index===-2){$('one').textContent=d.english.opening;$('comparison').hidden=false;return}
+ translated=d.english.opening
+ let eng=translated.split('\n');$('lines').replaceChildren()
+ for(let [i,s] of lines.entries()){
+ let row=make($('lines'),'div','')
+ if(s==='~'){make(row,'small','❀   New poem');continue}
+ let button=make(row,'button',s);button.lang='zh-Hant'
+ make(row,'p',eng[i]||'…')
+ let tray=make(row,'div','','toggleline');tray.hidden=true;tray.id='frag'+i
+ button.onclick=()=>{tray.hidden=!tray.hidden;button.setAttribute('aria-expanded',!tray.hidden);if(!tray.hidden)drawWords(tray.id,s,true,true)}
+ }
+ $('loading').textContent='Traditional Chinese · English';$('exportPair').hidden=false
+ }
+ }catch{failed()}
+}
+function sendEnglish(){
+ let id=version,opening=last.input.replace(/^~/,'')
+ lines=(poem().match(/[^。！？~\n]+[。！？]*|[。！？]+|~/gu)||[]).map(x=>x.trim()).filter(Boolean)
+ $('loading').textContent='Reading locally…'
+ mtWorker.postMessage({id,index:-1,opening,continuation:last.text})
+ mtWorker.postMessage({id,index:-2,opening:poem(),continuation:''})
+ mtWorker.postMessage({id,index:0,opening:lines.join('\n'),continuation:''})
+}
+$('exportPair').onclick=()=>{
+ let e=translated.split('\n'),a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([lines.map((s,i)=>s==='~'?s:s+'\n'+e[i]).join('\n\n'),'\n\nMachine translation · Mozilla Firefox Translations\nSeed '+last.seed],{type:'text/plain'}));a.download='Parallel-'+last.seed+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+function refresh(){version++;translated='';$('lines').replaceChildren();$('exportPair').hidden=$('comparison').hidden=true;$('unique').textContent=new Set([...last.text].filter(c=>D[c])).size+' of 376 distinct characters';if(!$('parallel').hidden)requestEnglish()}
+
+function makeTranslator(){return new Worker('./mt/translator.js')}
+function poem(){return (last.input+last.text).replace(/^~/,'')}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(poem());$('notice').textContent='Copied'}catch{$('notice').textContent='Clipboard unavailable. Use Save text.'}}
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([poem(),'\n\n誰說 · Who Spoke?\n',JSON.stringify(last,null,2)],{type:'text/plain;charset=utf-8'}));a.download='Who-Spoke-'+last.seed+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+async function fetchDaughter(){
+ $('status').textContent='Loading Daughter from OpenAI…'
+ try{
+ const r=await fetch('https://cdn.openai.com/ctf-cdn/daughter-poetry-sampler/ee89db84-2c67-4b71-8e74-06f09fb077b5/index.html',{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(30000)})
+ if(!r.ok)throw Error()
+ const bytes=await r.arrayBuffer()
+ const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('')
+ if(digest!=='b64b573c6baa96f0747d6fc91ed2f5b1c61607dc2dd4b3ad92ce6932bc476982')throw Error()
+ const source=new TextDecoder().decode(bytes)
+ const code=source.split('id="worker">')[1].split('</scr'+'ipt>')[0]
+ const metadata=JSON.parse(source.split('const meta = ')[1].split(';\n')[0])
+ const weights=source.split("const packed = '")[1].split("'")[0]
+ boot(code,metadata,weights)
+ }catch{
+ $('status').textContent='Could not verify the sampler. The character garden is still available. '
+ make($('status'),'button','Retry').onclick=fetchDaughter
+ }
+}
+fetchDaughter()
+
+const c=$('sky'),ctx=c.getContext('2d');let rain=false,frame;
+function paint(){
+ let W=c.clientWidth,H=c.clientHeight;c.width=W*2;c.height=H*2;ctx.scale(2,2);let n=104,r=()=>((n=n*16807%2147483647)/2147483647);
+ let g=ctx.createLinearGradient(0,0,0,H);['#cadf90','#f6f2c8','#fbdbc0','#91b99a'].forEach((a,i)=>g.addColorStop(i/3,a));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ function oval(x,y,a,b,angle,col){ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(x,y,a,b,angle,0,7);ctx.fill()}
+ oval(.72*W,W<740?28:Math.min(112,H*.17),W<740?16:34,W<740?16:34,0,'#fffae0')
+ for(let i=0;i<4;i++){ctx.beginPath();ctx.moveTo(0,H);for(let x=0;x<=W+2;x+=2){let u=x/W;ctx.lineTo(x,H*(.38+i*.108+.105*Math.sin(12*u+2*i)+.055*Math.sin(23*u+i)+.02*Math.sin(55*u+i)+r()*.012))}ctx.lineTo(W,H);ctx.fillStyle=['#bbcf94','#93b786','#689a77','#386e62'][i];ctx.fill()}
+ let y=Math.floor(.73*H);ctx.save();ctx.translate(0,2*y);ctx.scale(1,-1);ctx.drawImage(c,0,0,W*2,2*y,0,0,W,y);ctx.restore();ctx.fillStyle='#cbe5bc77';ctx.fillRect(0,y,W,H-y)
+ for(let i=0;i<230;i++){ctx.fillStyle=i%3?'#fffad979':'#54857850';ctx.fillRect(r()*W,y+r()*(H-y),r()*35,1)}
+ for(let i=0;i<14;i++)oval(W*.72+r()*33-16,y+r()*(H-y),r()*23,1,0,'#fff8c7')
+ function flower(x,y,s){for(let i=0;i<5;i++){let a=i*1.257;oval(x+s*Math.cos(a),y+s*Math.sin(a),s,s*.8,a,['#ffe3de','#f5aab1','#ffcacc'][i%3])}oval(x,y,s*.46,s*.46,0,'#ae5651')}
+ for(let i=0;i<2;i++){ctx.save();if(i){ctx.translate(W,0);ctx.scale(-1,1);ctx.translate(0,-10)}
+ let size=Math.min(1.42,W/820);ctx.scale(size,size);ctx.lineCap='round';
+ function twig(x,y,b,a,w){ctx.strokeStyle='#523f38';ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo((x+b)/2,(y+a)/2+12,b,a);ctx.stroke()}
+ twig(-18,5,294,65,6);twig(-10,2,118,145,5);
+ for(let j=0;j<17;j++){let u=r(),x=j<10?u*278:u*108,y=j<10?10+63*u:10+140*u;let a=x+25+r()*32,b=y-44+r()*74;twig(x,y,a,b,2);oval(a+7,b+6,15,5,r()*3,'#749342');flower(a,b,4+r()*6)}ctx.restore()}
+ const bg=document.createElement('canvas');bg.width=c.width;bg.height=c.height;bg.getContext('2d').drawImage(c,0,0);cancelAnimationFrame(frame);$('rain').setAttribute('aria-pressed',rain);function fall(t){ctx.drawImage(bg,0,0,W,H);ctx.strokeStyle='#ffffff6b';ctx.lineWidth=.9;ctx.beginPath();for(let i=1;i<85;i++){let y=(i*37+t*.07*(1+i%4*.25))%(H+17),x=(i*77.7+W-y*.16)%W;ctx.moveTo(x,y);ctx.lineTo(x+2,y-11)}ctx.stroke();frame=requestAnimationFrame(fall)}if(rain)fall(0)
+}
+let flightId,epoch
+const bird=$('bird'),pen=bird.getContext('2d')
+function fly(now){
+ const t=(now-epoch)/1000,w=innerWidth,h=innerHeight,small=w<640
+ let duration=small?9:15,pass=Math.floor(t/duration),u=(t%duration)/duration,dir=pass%2?-1:1
+ let size=Math.min(1.1,Math.max(.53,w/1260))*(.9+.17*Math.cos(u*6.28))
+ let x=(dir===1?u:1-u)*(w+340*size)-170*size
+ let y=pass%2?h*(.65+.19*Math.sin(u*Math.PI)):(small?33:38)+Math.pow(Math.cos(u*Math.PI),2)*h*.36
+ let flap=2*Math.PI*(t*.77+.032*Math.sin(t*4)),beat=Math.sin(flap)*(.65+.35*Math.cos(1.52*t))
+ bird.style.transform='translate3d('+x+'px,'+(y+4*beat)+'px,0) translate(-50%,-50%) scale('+dir*size+','+size+')'
+ let g=pen;g.setTransform(2,0,0,2,340,330);g.clearRect(-170,-165,340,330);g.rotate(.09*Math.sin(6.28*u))
+ function shape(d,c){g.fillStyle=c;g.fill(new Path2D(d))}
+ function wing(side){
+ let a=beat*.99+side*.38,m=Math.sin(a),s=Math.cos(a),wrist= Math.sin(a-.4*Math.cos(flap))
+ g.save();g.translate(0,side*6)
+ let X=20+side*22*s,Y=57*m+side*16*s
+ for(let i=0;i<15;i++){
+ let q=i/14,px=X-42*q,py=Y*(1-.38*q)
+ let ex=px+18-65*q+side*17*s,ey=py+(59-32*q)*wrist+side*17*s
+ let fill=i<7?['#fffdf2','#f6f1e7','#e8e4d9'][i%3]:['#24303a','#35404a','#192734'][i%3]
+ g.beginPath();g.moveTo(-32+36*(1-q),0);g.quadraticCurveTo(px+18,py,ex,ey);g.quadraticCurveTo(px-12,py,-42+32*(1-q),0);g.fillStyle=fill;g.fill()
+ }
+ g.beginPath();g.moveTo(18,0);g.quadraticCurveTo(22,Y*.68,X,Y);g.quadraticCurveTo(X-26,Y*1.08,-35,0);g.fillStyle=side<0?'#d7d8ce':'#fcf8ea';g.fill();g.restore()
+ }
+ wing(-1)
+ shape('M-29 2L-137 11L-148 9L-136 14L-25 7 M-25 7L-131 18L-146 17L-130 21L-25 11','#26323a')
+ shape('M-32 -9Q-55 -15 -78 2L-60 1L-76 7L-25 10Z','#ede9df')
+ shape('M22 -7Q58 -3 91 -13Q109 -18 116 -10Q113 -1 100 -2Q72 4 28 6Z','#243039')
+ shape('M90 -12Q109 -22 115 -11L107 -8Z','#fffef2')
+ shape('M100 -15Q110 -20 114 -13Z','#bf4338')
+ shape('M114 -11L147 -8L114 -6Z','#bc873e')
+ shape('M-63 1Q-25 -28 15 -13L61 -7L61 3Q37 3 16 14Q-14 26 -63 1','#fffdf3')
+ shape('M-62 2Q-15 16 22 10Q-9 33 -62 2','#d9ddd5')
+ wing(1)
+ g.fillStyle='#f2b253';g.beginPath();g.arc(109,-9,1.5,0,7);g.fill()
+ flightId=requestAnimationFrame(fly)
+}
+function effect(key,sound,redraw){
+ const button=$(key),track=$(sound)
+ button.onclick=async()=>{
+ let on=button.getAttribute('aria-pressed')!=='true'
+ button.setAttribute('aria-pressed',String(on));redraw(on);$('soundError').textContent=''
+ if(!on){track.pause();track.currentTime=0;return}
+ try{await track.play()}catch(err){if(err.name!=='AbortError')$('soundError').textContent='Sound unavailable in this browser.'}
+ }
+}
+effect('rain','drizzle',on=>{rain=on;paint()})
+effect('crane','erhu',on=>{cancelAnimationFrame(flightId);bird.hidden=!on;if(on){epoch=performance.now()-1950;fly(performance.now())}})
+addEventListener('resize',paint);paint()
+</script></html>
+
