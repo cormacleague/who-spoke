@@ -813,5 +813,14 @@ function effect(key,sound,redraw){
 effect('rain','drizzle',on=>{rain=on;paint()})
 effect('crane','erhu',on=>{cancelAnimationFrame(flightId);bird.hidden=!on;if(on){epoch=performance.now()-1950;fly(performance.now())}})
 addEventListener('resize',paint);paint()
+</script><script>
+// Cloudflare Web Analytics on the public site only.
+if (location.hostname === 'whospoke.cormacleague.com' && !document.querySelector('script[data-cf-beacon]')) {
+  const beacon = document.createElement('script');
+  beacon.type = 'module';
+  beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  beacon.dataset.cfBeacon = JSON.stringify({ token: '234161b1c10e4cfcb5a0d0321c849825' });
+  document.head.appendChild(beacon);
+}
 </script></html>
 
